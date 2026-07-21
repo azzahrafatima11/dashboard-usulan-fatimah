@@ -1,0 +1,2926 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard Usulan Perbaikan Kualitas</title>
+
+    <style>
+        :root {
+            --primary: #2f91c5;
+            --primary-light: #e5f3fa;
+            --blue: #4b91da;
+            --green: #39b58e;
+            --orange: #eca02e;
+            --red: #e9657c;
+
+            --background: #eef7fc;
+            --white: #ffffff;
+            --surface: #f7fbfe;
+
+            --text-dark: #193950;
+            --text: #4c6f88;
+            --muted: #7c9cb5;
+
+            --border: #dcecf5;
+            --sidebar-width: 290px;
+
+            --shadow:
+                0 8px 25px rgba(25, 57, 80, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            min-height: 100vh;
+            overflow-x: hidden;
+
+            font-family:
+                Inter,
+                Arial,
+                Helvetica,
+                sans-serif;
+
+            color: var(--text);
+            background:
+                radial-gradient(
+                    circle at top right,
+                    rgba(47, 145, 197, 0.09),
+                    transparent 28%
+                ),
+                var(--background);
+        }
+
+        button,
+        input,
+        select,
+        textarea {
+            font: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            min-height: 39px;
+            padding: 8px 10px;
+
+            color: var(--text-dark);
+            background: white;
+
+            border: 1px solid #cce1ed;
+            border-radius: 9px;
+
+            outline: none;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: var(--primary);
+
+            box-shadow:
+                0 0 0 3px rgba(47, 145, 197, 0.12);
+        }
+
+        input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            min-height: 18px;
+
+            accent-color: var(--primary);
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            position: fixed;
+            top: 0;
+            bottom: 0;
+            left: 0;
+
+            z-index: 100;
+
+            width: var(--sidebar-width);
+
+            display: flex;
+            flex-direction: column;
+
+            overflow-y: auto;
+
+            background: rgba(255, 255, 255, 0.98);
+
+            border-right: 1px solid var(--border);
+
+            transition: transform 0.25s ease;
+        }
+
+        .sidebar-header {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+
+            padding: 25px 24px 21px;
+
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            width: 48px;
+            height: 48px;
+            min-width: 48px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            color: white;
+            font-size: 25px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #2f91c5,
+                    #55acd4
+                );
+
+            border-radius: 14px;
+
+            box-shadow:
+                0 7px 18px rgba(47, 145, 197, 0.25);
+        }
+
+        .brand-title {
+            display: block;
+
+            color: var(--text-dark);
+
+            font-size: 16px;
+            font-weight: 800;
+        }
+
+        .brand-subtitle {
+            display: block;
+
+            margin-top: 2px;
+
+            color: var(--muted);
+
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .navigation {
+            flex: 1;
+
+            padding: 15px 12px;
+        }
+
+        .nav-label {
+            padding: 16px 14px 7px;
+
+            color: #7d9eba;
+
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+
+            text-transform: uppercase;
+        }
+
+        .nav-item {
+            position: relative;
+
+            width: 100%;
+
+            display: flex;
+            align-items: center;
+            gap: 12px;
+
+            margin: 2px 0;
+            padding: 11px 14px;
+
+            color: #4e7089;
+            background: transparent;
+
+            border: none;
+            border-radius: 12px;
+
+            text-align: left;
+
+            font-size: 14px;
+            font-weight: 600;
+
+            transition: 0.18s ease;
+        }
+
+        .nav-item:hover {
+            color: var(--text-dark);
+            background: #f1f8fc;
+        }
+
+        .nav-item.active {
+            color: #2187bd;
+            background: var(--primary-light);
+        }
+
+        .nav-item.active::before {
+            content: "";
+
+            position: absolute;
+            top: 8px;
+            bottom: 8px;
+            left: -12px;
+
+            width: 4px;
+
+            background: var(--primary);
+
+            border-radius: 0 5px 5px 0;
+        }
+
+        .nav-icon {
+            width: 22px;
+
+            text-align: center;
+
+            font-size: 19px;
+        }
+
+        .sidebar-footer {
+            padding: 16px 22px;
+
+            border-top: 1px solid var(--border);
+        }
+
+        .footer-badge {
+            padding: 9px;
+
+            color: var(--muted);
+            background: var(--surface);
+
+            border-radius: 10px;
+
+            text-align: center;
+
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        /* MOBILE */
+
+        .mobile-header {
+            display: none;
+        }
+
+        .overlay {
+            display: none;
+        }
+
+        /* MAIN */
+
+        .main-content {
+            min-height: 100vh;
+
+            margin-left: var(--sidebar-width);
+            padding: 39px 48px 60px;
+        }
+
+        .page {
+            display: none;
+
+            animation: showPage 0.3s ease;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes showPage {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .page-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 25px;
+
+            margin-bottom: 34px;
+        }
+
+        .page-title {
+            color: var(--text-dark);
+
+            font-size: clamp(28px, 3vw, 40px);
+            font-weight: 850;
+            line-height: 1.15;
+            letter-spacing: -0.04em;
+        }
+
+        .page-subtitle {
+            margin-top: 10px;
+
+            color: #7f9fba;
+
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .header-badge {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+
+            padding: 11px 18px;
+
+            color: #278ac1;
+            background: #e5f3fa;
+
+            border: 1px solid #b8d8ea;
+            border-radius: 999px;
+
+            font-size: 14px;
+            font-weight: 750;
+
+            white-space: nowrap;
+        }
+
+        .badge-dot {
+            width: 10px;
+            height: 10px;
+
+            background: var(--primary);
+
+            border-radius: 50%;
+        }
+
+        /* STATISTIK */
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 24px;
+
+            margin-bottom: 45px;
+        }
+
+        .stat-card {
+            position: relative;
+
+            min-height: 210px;
+
+            display: flex;
+            align-items: center;
+            gap: 22px;
+
+            padding: 30px;
+
+            background: white;
+
+            border: 1px solid rgba(47, 145, 197, 0.08);
+            border-radius: 18px;
+
+            box-shadow: var(--shadow);
+
+            overflow: hidden;
+
+            transition: 0.2s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .stat-card::before {
+            content: "";
+
+            position: absolute;
+            top: 0;
+            right: 0;
+            left: 0;
+
+            height: 4px;
+
+            background: var(--card-color);
+        }
+
+        .stat-blue {
+            --card-color: var(--primary);
+        }
+
+        .stat-indigo {
+            --card-color: var(--blue);
+        }
+
+        .stat-green {
+            --card-color: var(--green);
+        }
+
+        .stat-orange {
+            --card-color: var(--orange);
+        }
+
+        .stat-icon {
+            width: 62px;
+            height: 62px;
+            min-width: 62px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            color: var(--card-color);
+            background:
+                color-mix(
+                    in srgb,
+                    var(--card-color) 11%,
+                    white
+                );
+
+            border-radius: 16px;
+
+            font-size: 30px;
+        }
+
+        .stat-value {
+            display: block;
+
+            color: var(--text-dark);
+
+            font-size: 31px;
+            font-weight: 850;
+            line-height: 1.08;
+        }
+
+        .stat-label {
+            display: block;
+
+            margin-top: 9px;
+
+            color: #7396b1;
+
+            font-size: 15px;
+            font-weight: 650;
+        }
+
+        /* CARDS */
+
+        .section-title {
+            margin-bottom: 22px;
+
+            color: var(--text-dark);
+
+            font-size: 22px;
+            font-weight: 820;
+        }
+
+        .proposal-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 24px;
+        }
+
+        .proposal-card {
+            position: relative;
+
+            min-height: 295px;
+
+            display: flex;
+            flex-direction: column;
+
+            padding: 28px;
+
+            background: white;
+
+            border: 1px solid var(--border);
+            border-radius: 18px;
+
+            box-shadow: var(--shadow);
+
+            cursor: pointer;
+            overflow: hidden;
+
+            transition: 0.2s ease;
+        }
+
+        .proposal-card:hover {
+            transform: translateY(-4px);
+
+            border-color: #b9dceb;
+        }
+
+        .card-number {
+            position: absolute;
+            top: 12px;
+            right: 22px;
+
+            color: #edf5fa;
+
+            font-size: 51px;
+            font-weight: 900;
+            line-height: 1;
+        }
+
+        .card-type {
+            width: max-content;
+
+            padding: 5px 12px;
+
+            color: #2289bf;
+            background: #ecf7fd;
+
+            border: 1px solid #b9dcef;
+            border-radius: 999px;
+
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+
+            text-transform: uppercase;
+        }
+
+        .card-title {
+            position: relative;
+
+            margin-top: 18px;
+
+            color: var(--text-dark);
+
+            font-size: 18px;
+            font-weight: 820;
+            line-height: 1.4;
+        }
+
+        .card-description {
+            flex: 1;
+
+            margin-top: 12px;
+
+            color: #7798b2;
+
+            font-size: 14px;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+
+            margin: 18px 0 16px;
+        }
+
+        .tag {
+            padding: 4px 9px;
+
+            color: #52758e;
+            background: var(--surface);
+
+            border: 1px solid var(--border);
+            border-radius: 7px;
+
+            font-size: 12px;
+            font-weight: 750;
+        }
+
+        .card-footer {
+            padding-top: 15px;
+
+            color: #278cc1;
+
+            border-top: 1px solid var(--border);
+
+            font-size: 14px;
+            font-weight: 780;
+        }
+
+        /* FORM */
+
+        .form-card {
+            margin-bottom: 25px;
+
+            background: white;
+
+            border: 1px solid var(--border);
+            border-radius: 18px;
+
+            box-shadow: var(--shadow);
+
+            overflow: hidden;
+        }
+
+        .form-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+
+            padding: 23px 26px;
+
+            border-bottom: 1px solid var(--border);
+        }
+
+        .form-title {
+            color: var(--text-dark);
+
+            font-size: 17px;
+            font-weight: 820;
+        }
+
+        .form-description {
+            margin-top: 4px;
+
+            color: var(--muted);
+
+            font-size: 13px;
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+        }
+
+        .btn {
+            min-height: 39px;
+
+            padding: 8px 14px;
+
+            color: #557790;
+            background: white;
+
+            border: 1px solid #c6deea;
+            border-radius: 10px;
+
+            font-size: 13px;
+            font-weight: 750;
+        }
+
+        .btn:hover {
+            color: var(--primary);
+
+            border-color: var(--primary);
+        }
+
+        .btn-primary {
+            color: white;
+            background: var(--primary);
+
+            border-color: var(--primary);
+        }
+
+        .btn-primary:hover {
+            color: white;
+            background: #267faf;
+        }
+
+        .form-section {
+            padding: 25px 26px;
+
+            border-bottom: 1px solid var(--border);
+        }
+
+        .form-section:last-child {
+            border-bottom: none;
+        }
+
+        .form-section h3 {
+            margin-bottom: 16px;
+
+            color: var(--text-dark);
+
+            font-size: 15px;
+            font-weight: 800;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns:
+                repeat(4, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .field label {
+            display: block;
+
+            margin-bottom: 7px;
+
+            color: #5f8199;
+
+            font-size: 12px;
+            font-weight: 750;
+        }
+
+        .span-2 {
+            grid-column: span 2;
+        }
+
+        .span-4 {
+            grid-column: 1 / -1;
+        }
+
+        .standard {
+            display: inline-flex;
+
+            margin-bottom: 15px;
+            padding: 8px 12px;
+
+            color: #278d6a;
+            background: #eefaf5;
+
+            border: 1px solid #c5e8d8;
+            border-radius: 10px;
+
+            font-size: 13px;
+            font-weight: 750;
+        }
+
+        .table-wrapper {
+            width: 100%;
+
+            overflow-x: auto;
+
+            border: 1px solid var(--border);
+            border-radius: 13px;
+        }
+
+        table {
+            width: 100%;
+            min-width: 760px;
+
+            border-collapse: collapse;
+
+            background: white;
+        }
+
+        th,
+        td {
+            padding: 11px 12px;
+
+            border-right: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+
+            vertical-align: middle;
+        }
+
+        th:last-child,
+        td:last-child {
+            border-right: none;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        th {
+            color: #52758f;
+            background: #f3f9fc;
+
+            text-align: center;
+            white-space: nowrap;
+
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        td {
+            color: #5c7b91;
+
+            font-size: 13px;
+        }
+
+        td input,
+        td select {
+            min-width: 85px;
+            min-height: 34px;
+
+            padding: 6px 8px;
+        }
+
+        .center {
+            text-align: center;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns:
+                repeat(4, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .summary-box {
+            padding: 16px;
+
+            background: var(--surface);
+
+            border: 1px solid var(--border);
+            border-radius: 13px;
+        }
+
+        .summary-label {
+            display: block;
+
+            color: #7899b2;
+
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .summary-value {
+            display: block;
+
+            margin-top: 4px;
+
+            color: var(--text-dark);
+
+            font-size: 19px;
+            font-weight: 850;
+        }
+
+        .checklist {
+            display: grid;
+            gap: 10px;
+        }
+
+        .check-item {
+            display: grid;
+            grid-template-columns:
+                minmax(260px, 1fr) 1fr;
+            align-items: center;
+            gap: 12px;
+
+            padding: 12px 14px;
+
+            background: #fbfdff;
+
+            border: 1px solid var(--border);
+            border-radius: 12px;
+        }
+
+        .check-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+
+            color: #54758e;
+
+            font-size: 14px;
+            font-weight: 650;
+        }
+
+        .sop-list {
+            display: grid;
+            gap: 12px;
+
+            counter-reset: sop;
+        }
+
+        .sop-step {
+            display: grid;
+            grid-template-columns: 42px 1fr;
+            gap: 14px;
+
+            padding: 14px;
+
+            background: #fbfdff;
+
+            border: 1px solid var(--border);
+            border-radius: 13px;
+        }
+
+        .sop-step::before {
+            counter-increment: sop;
+            content: counter(sop);
+
+            width: 38px;
+            height: 38px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            color: var(--primary);
+            background: #e8f5fc;
+
+            border-radius: 11px;
+
+            font-weight: 850;
+        }
+
+        .sop-step strong {
+            display: block;
+
+            color: var(--text-dark);
+
+            font-size: 14px;
+        }
+
+        .sop-step span {
+            color: #7898b0;
+
+            font-size: 13px;
+        }
+
+        .status-ok {
+            color: #278d6a;
+            font-weight: 800;
+        }
+
+        .status-bad {
+            color: #d9546c;
+            font-weight: 800;
+        }
+
+        /* RIWAYAT */
+
+        .history-list {
+            display: grid;
+            gap: 10px;
+        }
+
+        .history-item {
+            display: grid;
+            grid-template-columns:
+                150px 1fr 130px 42px;
+            align-items: center;
+            gap: 14px;
+
+            padding: 13px 15px;
+
+            background: #fbfdff;
+
+            border: 1px solid var(--border);
+            border-radius: 12px;
+        }
+
+        .history-item strong {
+            color: var(--text-dark);
+
+            font-size: 13px;
+        }
+
+        .history-item span {
+            color: #7494ab;
+
+            font-size: 13px;
+        }
+
+        .delete-button {
+            width: 35px;
+            height: 35px;
+
+            color: #d9566d;
+            background: #fff0f3;
+
+            border: none;
+            border-radius: 9px;
+
+            font-size: 20px;
+            font-weight: 900;
+        }
+
+        .empty-history {
+            padding: 45px;
+
+            color: #86a3b8;
+
+            text-align: center;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 1250px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .proposal-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .form-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .span-4 {
+                grid-column: 1 / -1;
+            }
+        }
+
+        @media (max-width: 860px) {
+            .sidebar {
+                transform: translateX(-102%);
+            }
+
+            .sidebar.open {
+                transform: translateX(0);
+            }
+
+            .mobile-header {
+                position: fixed;
+                top: 0;
+                right: 0;
+                left: 0;
+
+                z-index: 90;
+
+                height: 64px;
+
+                display: flex;
+                align-items: center;
+                gap: 14px;
+
+                padding: 0 18px;
+
+                background:
+                    rgba(255, 255, 255, 0.96);
+
+                border-bottom: 1px solid var(--border);
+            }
+
+            .hamburger {
+                width: 38px;
+                height: 38px;
+
+                display: grid;
+                align-content: center;
+                gap: 5px;
+
+                padding: 8px;
+
+                background: #edf7fc;
+
+                border: none;
+                border-radius: 10px;
+            }
+
+            .hamburger span {
+                display: block;
+
+                height: 2px;
+
+                background: #3b6a86;
+
+                border-radius: 4px;
+            }
+
+            .overlay {
+                position: fixed;
+                inset: 0;
+
+                z-index: 95;
+
+                background:
+                    rgba(17, 48, 67, 0.28);
+            }
+
+            .overlay.active {
+                display: block;
+            }
+
+            .main-content {
+                margin-left: 0;
+                padding: 92px 20px 40px;
+            }
+
+            .page-header {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .stats-grid,
+            .proposal-grid,
+            .summary-grid,
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .span-2,
+            .span-4 {
+                grid-column: auto;
+            }
+
+            .stat-card {
+                min-height: 150px;
+                padding: 22px;
+            }
+
+            .form-header {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .form-section {
+                padding: 20px;
+            }
+
+            .check-item {
+                grid-template-columns: 1fr;
+            }
+
+            .history-item {
+                grid-template-columns: 1fr 42px;
+            }
+
+            .history-item .delete-button {
+                grid-column: 2;
+                grid-row: 1;
+            }
+        }
+
+        @media print {
+            .sidebar,
+            .mobile-header,
+            .overlay,
+            .actions,
+            .header-badge {
+                display: none !important;
+            }
+
+            body {
+                background: white;
+            }
+
+            .main-content {
+                margin: 0;
+                padding: 0;
+            }
+
+            .page {
+                display: none !important;
+            }
+
+            .page.active {
+                display: block !important;
+            }
+
+            .form-card {
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-header">
+
+            <div class="logo">⌂</div>
+
+            <div>
+                <span class="brand-title">
+                    SOP Dashboard
+                </span>
+
+                <span class="brand-subtitle">
+                    PT Makmur Bersama Sahabat
+                </span>
+            </div>
+
+        </div>
+
+        <nav class="navigation">
+
+            <div class="nav-label">
+                Menu Utama
+            </div>
+
+            <button
+                class="nav-item active"
+                data-page="home">
+
+                <span class="nav-icon">⌂</span>
+
+                <span>Beranda</span>
+
+            </button>
+
+            <div class="nav-label">
+                Preform & Tutup Botol
+            </div>
+
+            <button
+                class="nav-item"
+                data-page="usulan1">
+
+                <span class="nav-icon">▤</span>
+
+                <span>
+                    Usulan 1 — IQC Preform
+                </span>
+
+            </button>
+
+            <button
+                class="nav-item"
+                data-page="usulan2">
+
+                <span class="nav-icon">▣</span>
+
+                <span>
+                    Usulan 2 — Inspeksi Tutup
+                </span>
+
+            </button>
+
+            <div class="nav-label">
+                Pemeliharaan Mesin
+            </div>
+
+            <button
+                class="nav-item"
+                data-page="usulan3">
+
+                <span class="nav-icon">⚙</span>
+
+                <span>
+                    Usulan 3 — Maintenance
+                </span>
+
+            </button>
+
+            <div class="nav-label">
+                Suhu & Lingkungan
+            </div>
+
+            <button
+                class="nav-item"
+                data-page="usulan4">
+
+                <span class="nav-icon">♨</span>
+
+                <span>
+                    Usulan 4 — Suhu & Kelembapan
+                </span>
+
+            </button>
+
+            <button
+                class="nav-item"
+                data-page="usulan5">
+
+                <span class="nav-icon">☼</span>
+
+                <span>
+                    Usulan 5 — Pemanasan
+                </span>
+
+            </button>
+
+            <div class="nav-label">
+                Pembersihan Mesin
+            </div>
+
+            <button
+                class="nav-item"
+                data-page="usulan6">
+
+                <span class="nav-icon">≋</span>
+
+                <span>
+                    Usulan 6 — Capping
+                </span>
+
+            </button>
+
+            <div class="nav-label">
+                Manajemen
+            </div>
+
+            <button
+                class="nav-item"
+                data-page="riwayat">
+
+                <span class="nav-icon">◷</span>
+
+                <span>
+                    Riwayat Pemeriksaan
+                </span>
+
+            </button>
+
+        </nav>
+
+        <div class="sidebar-footer">
+
+            <div class="footer-badge">
+                Tugas Akhir 2026
+            </div>
+
+        </div>
+
+    </aside>
+
+    <header class="mobile-header">
+
+        <button
+            class="hamburger"
+            id="hamburger">
+
+            <span></span>
+            <span></span>
+            <span></span>
+
+        </button>
+
+        <strong>SOP Dashboard</strong>
+
+    </header>
+
+    <div
+        class="overlay"
+        id="overlay">
+    </div>
+
+    <main class="main-content">
+
+        <!-- BERANDA -->
+
+        <section
+            class="page active"
+            id="page-home">
+
+            <div class="page-header">
+
+                <div>
+
+                    <h1 class="page-title">
+                        Dashboard Usulan Perbaikan Kualitas
+                    </h1>
+
+                    <p class="page-subtitle">
+                        Proses Produksi AMDK 600 ML —
+                        PT Makmur Bersama Sahabat
+                    </p>
+
+                </div>
+
+                <div class="header-badge">
+
+                    <span class="badge-dot"></span>
+
+                    6 Usulan Perbaikan
+
+                </div>
+
+            </div>
+
+            <div class="stats-grid">
+
+                <div class="stat-card stat-blue">
+
+                    <div class="stat-icon">▤</div>
+
+                    <div>
+                        <span class="stat-value">6</span>
+
+                        <span class="stat-label">
+                            Usulan Perbaikan
+                        </span>
+                    </div>
+
+                </div>
+
+                <div class="stat-card stat-indigo">
+
+                    <div class="stat-icon">✓</div>
+
+                    <div>
+                        <span class="stat-value">12</span>
+
+                        <span class="stat-label">
+                            Penyebab Kegagalan Prioritas
+                        </span>
+                    </div>
+
+                </div>
+
+                <div class="stat-card stat-green">
+
+                    <div class="stat-icon">Rp</div>
+
+                    <div>
+                        <span class="stat-value">
+                            Rp37,6 Jt
+                        </span>
+
+                        <span class="stat-label">
+                            Estimasi Penghematan COPQ
+                        </span>
+                    </div>
+
+                </div>
+
+                <div class="stat-card stat-orange">
+
+                    <div class="stat-icon">↗</div>
+
+                    <div>
+                        <span class="stat-value">
+                            38–50%
+                        </span>
+
+                        <span class="stat-label">
+                            Proyeksi Penurunan RPN
+                        </span>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <h2 class="section-title">
+                Daftar Usulan Perbaikan
+            </h2>
+
+            <div
+                class="proposal-grid"
+                id="proposalGrid">
+            </div>
+
+        </section>
+
+        <!-- HALAMAN USULAN -->
+
+        <section
+            class="page"
+            id="page-usulan1">
+        </section>
+
+        <section
+            class="page"
+            id="page-usulan2">
+        </section>
+
+        <section
+            class="page"
+            id="page-usulan3">
+        </section>
+
+        <section
+            class="page"
+            id="page-usulan4">
+        </section>
+
+        <section
+            class="page"
+            id="page-usulan5">
+        </section>
+
+        <section
+            class="page"
+            id="page-usulan6">
+        </section>
+
+        <!-- RIWAYAT -->
+
+        <section
+            class="page"
+            id="page-riwayat">
+
+            <div class="page-header">
+
+                <div>
+
+                    <h1 class="page-title">
+                        Riwayat Pemeriksaan
+                    </h1>
+
+                    <p class="page-subtitle">
+                        Riwayat tersimpan pada browser
+                        perangkat yang digunakan
+                    </p>
+
+                </div>
+
+                <div class="header-badge">
+
+                    <span class="badge-dot"></span>
+
+                    <span id="historyCount">
+                        0 Pemeriksaan
+                    </span>
+
+                </div>
+
+            </div>
+
+            <div class="form-card">
+
+                <div class="form-header">
+
+                    <div>
+
+                        <h2 class="form-title">
+                            Log Pemeriksaan
+                        </h2>
+
+                        <p class="form-description">
+                            Data tidak dikirim ke server.
+                        </p>
+
+                    </div>
+
+                    <div class="actions">
+
+                        <button
+                            class="btn"
+                            id="clearHistory">
+
+                            Hapus Semua
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div class="form-section">
+
+                    <div
+                        class="history-list"
+                        id="historyList">
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script>
+        const proposals = [
+            {
+                id: "usulan1",
+                number: "01",
+                type: "Formulir",
+                title:
+                    "Incoming Quality Control (IQC) Preform & Evaluasi Pemasok",
+                description:
+                    "Pemeriksaan ukuran, kontaminan, dan ketebalan dinding preform saat bahan baku diterima.",
+                codes: ["C2", "C23", "C24"]
+            },
+            {
+                id: "usulan2",
+                number: "02",
+                type: "Formulir",
+                title:
+                    "Inspeksi Kualitas Tutup Botol pada Produk Jadi",
+                description:
+                    "Pemeriksaan cacat visual dan ketepatan pemasangan tutup setelah proses capping.",
+                codes: ["C36", "C37"]
+            },
+            {
+                id: "usulan3",
+                number: "03",
+                type: "Checklist",
+                title:
+                    "Preventive Maintenance Mesin Blowing dan Filling",
+                description:
+                    "Pemeriksaan harian, mingguan, dan bulanan termasuk getaran mesin.",
+                codes: ["C22", "C26"]
+            },
+            {
+                id: "usulan4",
+                number: "04",
+                type: "SOP & Form",
+                title:
+                    "Pengendalian Suhu dan Kelembapan Area Produksi",
+                description:
+                    "Pemantauan kondisi suhu dan kelembapan lingkungan produksi setiap shift.",
+                codes: ["C27", "C38", "C39"]
+            },
+            {
+                id: "usulan5",
+                number: "05",
+                type: "Instruksi Kerja",
+                title:
+                    "Verifikasi Setting Suhu Pemanasan Preform",
+                description:
+                    "Verifikasi parameter suhu mesin sebelum proses produksi dimulai.",
+                codes: ["C13"]
+            },
+            {
+                id: "usulan6",
+                number: "06",
+                type: "SOP & Checklist",
+                title:
+                    "Pembersihan Mesin Capping Terjadwal",
+                description:
+                    "Jadwal, prosedur, dan bukti pelaksanaan pembersihan mesin capping.",
+                codes: ["C35"]
+            }
+        ];
+
+        const STORAGE_KEY =
+            "dashboard_pemeriksaan_pt_mbs";
+
+        function navigateTo(pageId) {
+            document
+                .querySelectorAll(".page")
+                .forEach(page => {
+                    page.classList.remove("active");
+                });
+
+            document
+                .querySelectorAll(".nav-item")
+                .forEach(item => {
+                    item.classList.remove("active");
+                });
+
+            const page =
+                document.getElementById(
+                    "page-" + pageId
+                );
+
+            if (page) {
+                page.classList.add("active");
+            }
+
+            const menu =
+                document.querySelector(
+                    `[data-page="${pageId}"]`
+                );
+
+            if (menu) {
+                menu.classList.add("active");
+            }
+
+            history.replaceState(
+                null,
+                "",
+                "#" + pageId
+            );
+
+            closeSidebar();
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+        }
+
+        function closeSidebar() {
+            document
+                .getElementById("sidebar")
+                .classList.remove("open");
+
+            document
+                .getElementById("overlay")
+                .classList.remove("active");
+
+            document.body.style.overflow = "";
+        }
+
+        function buildProposalCards() {
+            const grid =
+                document.getElementById(
+                    "proposalGrid"
+                );
+
+            grid.innerHTML =
+                proposals.map(item => `
+                    <article
+                        class="proposal-card"
+                        onclick="navigateTo('${item.id}')">
+
+                        <span class="card-type">
+                            ${item.type}
+                        </span>
+
+                        <span class="card-number">
+                            ${item.number}
+                        </span>
+
+                        <h3 class="card-title">
+                            ${item.title}
+                        </h3>
+
+                        <p class="card-description">
+                            ${item.description}
+                        </p>
+
+                        <div class="tags">
+
+                            ${item.codes.map(code => `
+                                <span class="tag">
+                                    ${code}
+                                </span>
+                            `).join("")}
+
+                        </div>
+
+                        <div class="card-footer">
+                            Buka Formulir →
+                        </div>
+
+                    </article>
+                `).join("");
+        }
+
+        function pageHeader(item) {
+            return `
+                <div class="page-header">
+
+                    <div>
+
+                        <h1 class="page-title">
+                            Usulan ${item.number}
+                        </h1>
+
+                        <p class="page-subtitle">
+                            ${item.title}
+                        </p>
+
+                    </div>
+
+                    <div class="header-badge">
+
+                        <span class="badge-dot"></span>
+
+                        ${item.codes.join(" · ")}
+
+                    </div>
+
+                </div>
+            `;
+        }
+
+        function actionButtons(item) {
+            return `
+                <div class="actions">
+
+                    <button
+                        class="btn"
+                        onclick="resetPage('${item.id}')">
+
+                        Reset
+
+                    </button>
+
+                    <button
+                        class="btn btn-primary"
+                        onclick="saveInspection(
+                            '${item.title}'
+                        )">
+
+                        Simpan Pemeriksaan
+
+                    </button>
+
+                    <button
+                        class="btn"
+                        onclick="window.print()">
+
+                        Cetak
+
+                    </button>
+
+                </div>
+            `;
+        }
+
+        function buildUsulan1() {
+            const item = proposals[0];
+
+            let rows = "";
+
+            for (let i = 1; i <= 20; i++) {
+                rows += `
+                    <tr>
+
+                        <td class="center">
+                            ${i}
+                        </td>
+
+                        <td class="center">
+                            <input type="checkbox">
+                        </td>
+
+                        <td class="center">
+                            <input type="checkbox">
+                        </td>
+
+                        <td class="center">
+                            <input type="checkbox">
+                        </td>
+
+                        <td>
+                            <select>
+                                <option value="">
+                                    Pilih
+                                </option>
+
+                                <option>
+                                    Lolos
+                                </option>
+
+                                <option>
+                                    Tidak Sesuai
+                                </option>
+                            </select>
+                        </td>
+
+                        <td>
+                            <input
+                                type="text"
+                                placeholder="Keterangan">
+                        </td>
+
+                    </tr>
+                `;
+            }
+
+            document.getElementById(
+                "page-usulan1"
+            ).innerHTML = `
+
+                ${pageHeader(item)}
+
+                <div class="form-card">
+
+                    <div class="form-header">
+
+                        <div>
+
+                            <h2 class="form-title">
+                                Formulir IQC Preform
+                            </h2>
+
+                            <p class="form-description">
+                                Diisi setiap lot preform
+                                diterima dari pemasok.
+                            </p>
+
+                        </div>
+
+                        ${actionButtons(item)}
+
+                    </div>
+
+                    <div class="form-section">
+
+                        <h3>A. Identitas Penerimaan</h3>
+
+                        <div class="form-grid">
+
+                            <div class="field">
+                                <label>
+                                    Tanggal Penerimaan
+                                </label>
+
+                                <input type="date">
+                            </div>
+
+                            <div class="field">
+                                <label>
+                                    Nama Pemasok
+                                </label>
+
+                                <input type="text">
+                            </div>
+
+                            <div class="field">
+                                <label>
+                                    Nomor Lot/Batch
+                                </label>
+
+                                <input type="text">
+                            </div>
+
+                            <div class="field">
+                                <label>
+                                    Jumlah Diterima
+                                </label>
+
+                                <input
+                                    type="number"
+                                    min="0">
+                            </div>
+
+                            <div class="field">
+                                <label>
+                                    Jumlah Sampel
+                                </label>
+
+                                <input
+                                    type="number"
+                                    value="20">
+                            </div>
+
+                            <div class="field">
+                                <label>
+                                    Petugas QC
+                                </label>
+
+                                <input type="text">
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="form-section">
+
+                        <h3>
+                            B. Pemeriksaan Sampel
+                        </h3>
+
+                        <div class="standard">
+                            Standar: ukuran sesuai,
+                            bebas kontaminan, dan
+                            ketebalan dinding seragam
+                        </div>
+
+                        <div class="table-wrapper">
+
+                            <table>
+
+                                <thead>
+                                    <tr>
+                                        <th>No.</th>
+                                        <th>Ukuran Sesuai</th>
+                                        <th>Bebas Kontaminan</th>
+                                        <th>Ketebalan Seragam</th>
+                                        <th>Status</th>
+                                        <th>Keterangan</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody>
+                                    ${rows}
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                    </div>
+
+                </div>
+            `;
+        }
+
+        function buildUsulan2() {
+            const item = proposals[1];
+
+            let rows = "";
+
+            for (let i = 1; i <= 8; i++) {
+                rows += `
+                    <tr>
+
+                        <td class="center">${i}</td>
+
+                        <td>
+                            <input type="time">
+                        </td>
+
+                        <td>
+                            <input
+                                type="number"
+                                min="0">
+                        </td>
+
+                        <td>
+                            <input
+                                type="number"
+                                min="0">
+                        </td>
+
+                        <td>
+                            <input
+                                type="number"
+                                min="0">
+                        </td>
+
+                        <td>
+                            <input
+                                type="number"
+                                min="0">
+                        </td>
+
+                        <td>
+                            <input
+                                type="number"
+                                min="0">
+                        </td>
+
+                        <td>
+                            <input
+                                type="text"
+                                placeholder="Keterangan">
+                        </td>
+
+                    </tr>
+                `;
+            }
+
+            document.getElementById(
+                "page-usulan2"
+            ).innerHTML = `
+
+                ${pageHeader(item)}
+
+                <div class="form-card">
+
+                    <div class="form-header">
+
+                        <div>
+
+                            <h2 class="form-title">
+                                Formulir Inspeksi
+                                Tutup Botol Terpasang
+                            </h2>
+
+                            <p class="form-description">
+                                Pemeriksaan dilakukan
+                                setelah proses capping.
+                            </p>
+
+                        </div>
+
+                        ${actionButtons(item)}
+
+                    </div>
+
+                    <div class="form-section">
+
+                        <h3>A. Identitas Produksi</h3>
+
+                        <div class="form-grid">
+
+                            <div class="field">
+                                <label>Tanggal</label>
+                                <input type="date">
+                            </div>
+
+                            <div class="field">
+                                <label>Shift</label>
+
+                                <select>
+                                    <option>1</option>
+                                    <option>2</option>
+                                    <option>3</option>
+                                </select>
+                            </div>
+
+                            <div class="field">
+                                <label>
+                                    Nomor Lot Tutup
+                                </label>
+
+                                <input type="text">
+                            </div>
+
+                            <div class="field">
+                                <label>Petugas QC</label>
+                                <input type="text">
+                            </div>
+
+                            <div class="field">
+                                <label>
+                                    Jumlah Produksi
+                                </label>
+
+                                <input
+                                    type="number"
+                                    min="0">
+                            </div>
+
+                            <div class="field">
+                                <label>
+                                    Jumlah Diperiksa
+                                </label>
+
+                                <input
+                                    type="number"
+                                    min="0">
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="form-section">
+
+                        <h3>B. Hasil Pemeriksaan</h3>
+
+                        <div class="table-wrapper">
+
+                            <table>
+
+                                <thead>
+                                    <tr>
+                                        <th>No.</th>
+                                        <th>Waktu</th>
+                                        <th>Jumlah Diperiksa</th>
+                                        <th>Retak/Pecah</th>
+                                        <th>Tutup Miring</th>
+                                        <th>Longgar</th>
+                                        <th>Ukuran/Ulir Tidak Presisi</th>
+                                        <th>Keterangan</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody>
+                                    ${rows}
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                    </div>
+
+                </div>
+            `;
+        }
+
+        function checklistHTML(items) {
+            return items.map(text => `
+                <div class="check-item">
+
+                    <label class="check-label">
+
+                        <input type="checkbox">
+
+                        ${text}
+
+                    </label>
+
+                    <input
+                        type="text"
+                        placeholder="Keterangan">
+
+                </div>
+            `).join("");
+        }
+
+        function buildUsulan3() {
+            const item = proposals[2];
+
+            const checks = [
+                "Periksa kebersihan dan kondisi visual mesin",
+                "Periksa baut, dudukan, dan komponen yang longgar",
+                "Periksa suara dan getaran mesin saat pengepresan",
+                "Periksa suhu dan tekanan operasi",
+                "Periksa bearing, belt, motor, dan gearbox",
+                "Periksa panel kontrol dan kelistrikan",
+                "Kalibrasi alat ukur suhu dan tekanan"
+            ];
+
+            document.getElementById(
+                "page-usulan3"
+            ).innerHTML = `
+
+                ${pageHeader(item)}
+
+                <div class="form-card">
+
+                    <div class="form-header">
+
+                        <div>
+
+                            <h2 class="form-title">
+                                Checklist Preventive Maintenance
+                            </h2>
+
+                            <p class="form-description">
+                                Pemeriksaan harian,
+                                mingguan, dan bulanan.
+                            </p>
+
+                        </div>
+
+                        ${actionButtons(item)}
+
+                    </div>
+
+                    <div class="form-section">
+
+                        <div class="form-grid">
+
+                            <div class="field">
+                                <label>Tanggal</label>
+                                <input type="date">
+                            </div>
+
+                            <div class="field">
+                                <label>Shift</label>
+
+                                <select>
+                                    <option>1</option>
+                                    <option>2</option>
+                                    <option>3</option>
+                                </select>
+                            </div>
+
+                            <div class="field">
+                                <label>Mesin</label>
+
+                                <select>
+                                    <option>Blowing</option>
+                                    <option>Filling</option>
+                                    <option>Capping</option>
+                                </select>
+                            </div>
+
+                            <div class="field">
+                                <label>Teknisi/Operator</label>
+                                <input type="text">
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="form-section">
+
+                        <h3>
+                            Checklist Kondisi Mesin
+                        </h3>
+
+                        <div class="checklist">
+                            ${checklistHTML(checks)}
+                        </div>
+
+                    </div>
+
+                </div>
+            `;
+        }
+
+        function buildUsulan4() {
+            const item = proposals[3];
+
+            const times = [
+                "Awal Shift",
+                "Tengah Shift",
+                "Akhir Shift"
+            ];
+
+            document.getElementById(
+                "page-usulan4"
+            ).innerHTML = `
+
+                ${pageHeader(item)}
+
+                <div class="form-card">
+
+                    <div class="form-header">
+
+                        <div>
+
+                            <h2 class="form-title">
+                                Form Monitoring Suhu
+                                dan Kelembapan
+                            </h2>
+
+                            <p class="form-description">
+                                Nilai standar dapat
+                                disesuaikan dengan
+                                ketentuan perusahaan.
+                            </p>
+
+                        </div>
+
+                        ${actionButtons(item)}
+
+                    </div>
+
+                    <div class="form-section">
+
+                        <h3>A. Prosedur Pengendalian</h3>
+
+                        <div class="sop-list">
+
+                            <div class="sop-step">
+                                <div>
+                                    <strong>
+                                        Siapkan alat ukur
+                                    </strong>
+
+                                    <span>
+                                        Pastikan
+                                        thermo-hygrometer
+                                        berfungsi.
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="sop-step">
+                                <div>
+                                    <strong>
+                                        Lakukan pengukuran
+                                    </strong>
+
+                                    <span>
+                                        Ukur pada awal,
+                                        tengah, dan akhir
+                                        shift.
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="sop-step">
+                                <div>
+                                    <strong>
+                                        Bandingkan dengan standar
+                                    </strong>
+
+                                    <span>
+                                        Tentukan status sesuai
+                                        atau tidak sesuai.
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="sop-step">
+                                <div>
+                                    <strong>
+                                        Lakukan tindakan korektif
+                                    </strong>
+
+                                    <span>
+                                        Atur ventilasi atau
+                                        sistem pendingin.
+                                    </span>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="form-section">
+
+                        <div class="standard">
+                            Contoh standar:
+                            Suhu 20–30 °C dan
+                            kelembapan 40–60% RH
+                        </div>
+
+                        <div class="table-wrapper">
+
+                            <table>
+
+                                <thead>
+                                    <tr>
+                                        <th>Waktu</th>
+                                        <th>Suhu Terukur</th>
+                                        <th>Standar Suhu</th>
+                                        <th>Kelembapan</th>
+                                        <th>Standar Kelembapan</th>
+                                        <th>Status</th>
+                                        <th>Tindakan Korektif</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody>
+
+                                    ${times.map(time => `
+                                        <tr>
+                                            <td>${time}</td>
+
+                                            <td>
+                                                <input
+                                                    type="number"
+                                                    step="0.1">
+                                            </td>
+
+                                            <td>20–30 °C</td>
+
+                                            <td>
+                                                <input
+                                                    type="number"
+                                                    step="0.1">
+                                            </td>
+
+                                            <td>40–60% RH</td>
+
+                                            <td>
+                                                <select>
+                                                    <option>
+                                                        Pilih
+                                                    </option>
+
+                                                    <option>
+                                                        Sesuai
+                                                    </option>
+
+                                                    <option>
+                                                        Tidak Sesuai
+                                                    </option>
+                                                </select>
+                                            </td>
+
+                                            <td>
+                                                <input type="text">
+                                            </td>
+                                        </tr>
+                                    `).join("")}
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                    </div>
+
+                </div>
+            `;
+        }
+
+        function buildUsulan5() {
+            const item = proposals[4];
+
+            let rows = "";
+
+            for (let i = 1; i <= 6; i++) {
+                rows += `
+                    <tr>
+
+                        <td>Zona ${i}</td>
+
+                        <td>
+                            <input
+                                type="number"
+                                step="0.1">
+                        </td>
+
+                        <td>
+                            <input
+                                type="number"
+                                step="0.1">
+                        </td>
+
+                        <td>
+                            <input
+                                type="number"
+                                step="0.1">
+                        </td>
+
+                        <td>
+                            <select>
+                                <option>Pilih</option>
+                                <option>Sesuai</option>
+                                <option>Tidak Sesuai</option>
+                            </select>
+                        </td>
+
+                        <td>
+                            <input type="text">
+                        </td>
+
+                    </tr>
+                `;
+            }
+
+            document.getElementById(
+                "page-usulan5"
+            ).innerHTML = `
+
+                ${pageHeader(item)}
+
+                <div class="form-card">
+
+                    <div class="form-header">
+
+                        <div>
+
+                            <h2 class="form-title">
+                                Form Verifikasi
+                                Pemanasan Preform
+                            </h2>
+
+                            <p class="form-description">
+                                Diisi sebelum produksi
+                                dimulai.
+                            </p>
+
+                        </div>
+
+                        ${actionButtons(item)}
+
+                    </div>
+
+                    <div class="form-section">
+
+                        <div class="form-grid">
+
+                            <div class="field">
+                                <label>Tanggal</label>
+                                <input type="date">
+                            </div>
+
+                            <div class="field">
+                                <label>Shift</label>
+
+                                <select>
+                                    <option>1</option>
+                                    <option>2</option>
+                                    <option>3</option>
+                                </select>
+                            </div>
+
+                            <div class="field">
+                                <label>Nomor Mesin</label>
+                                <input type="text">
+                            </div>
+
+                            <div class="field">
+                                <label>Operator</label>
+                                <input type="text">
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="form-section">
+
+                        <h3>
+                            Verifikasi Suhu Zona Pemanasan
+                        </h3>
+
+                        <div class="table-wrapper">
+
+                            <table>
+
+                                <thead>
+                                    <tr>
+                                        <th>Zona</th>
+                                        <th>Suhu Standar</th>
+                                        <th>Suhu Aktual</th>
+                                        <th>Toleransi</th>
+                                        <th>Status</th>
+                                        <th>Keterangan</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody>
+                                    ${rows}
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                    </div>
+
+                </div>
+            `;
+        }
+
+        function buildUsulan6() {
+            const item = proposals[5];
+
+            const checks = [
+                "Area feeding tutup bebas debu dan serpihan",
+                "Chute dan guide tutup telah dibersihkan",
+                "Chuck atau head capping bebas residu",
+                "Sensor dan area kerja telah dibersihkan",
+                "Peralatan pembersih telah dikembalikan",
+                "Mesin dinyatakan siap digunakan"
+            ];
+
+            document.getElementById(
+                "page-usulan6"
+            ).innerHTML = `
+
+                ${pageHeader(item)}
+
+                <div class="form-card">
+
+                    <div class="form-header">
+
+                        <div>
+
+                            <h2 class="form-title">
+                                Checklist Pembersihan
+                                Mesin Capping
+                            </h2>
+
+                            <p class="form-description">
+                                Dilaksanakan sesuai
+                                jadwal dan frekuensi
+                                perusahaan.
+                            </p>
+
+                        </div>
+
+                        ${actionButtons(item)}
+
+                    </div>
+
+                    <div class="form-section">
+
+                        <div class="form-grid">
+
+                            <div class="field">
+                                <label>Tanggal</label>
+                                <input type="date">
+                            </div>
+
+                            <div class="field">
+                                <label>Shift</label>
+
+                                <select>
+                                    <option>1</option>
+                                    <option>2</option>
+                                    <option>3</option>
+                                </select>
+                            </div>
+
+                            <div class="field">
+                                <label>Frekuensi</label>
+
+                                <select>
+                                    <option>
+                                        Akhir shift
+                                    </option>
+
+                                    <option>Harian</option>
+
+                                    <option>Mingguan</option>
+                                </select>
+                            </div>
+
+                            <div class="field">
+                                <label>Petugas</label>
+                                <input type="text">
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="form-section">
+
+                        <h3>
+                            Checklist Pelaksanaan
+                        </h3>
+
+                        <div class="checklist">
+                            ${checklistHTML(checks)}
+                        </div>
+
+                    </div>
+
+                </div>
+            `;
+        }
+
+        function resetPage(pageId) {
+            const page =
+                document.getElementById(
+                    "page-" + pageId
+                );
+
+            page
+                .querySelectorAll("input")
+                .forEach(input => {
+                    if (
+                        input.type === "checkbox" ||
+                        input.type === "radio"
+                    ) {
+                        input.checked = false;
+                    } else {
+                        input.value = "";
+                    }
+                });
+
+            page
+                .querySelectorAll("select")
+                .forEach(select => {
+                    select.selectedIndex = 0;
+                });
+        }
+
+        function getHistory() {
+            try {
+                return JSON.parse(
+                    localStorage.getItem(
+                        STORAGE_KEY
+                    ) || "[]"
+                );
+            } catch {
+                return [];
+            }
+        }
+
+        function saveHistory(data) {
+            localStorage.setItem(
+                STORAGE_KEY,
+                JSON.stringify(data)
+            );
+        }
+
+        function saveInspection(formName) {
+            const data = getHistory();
+
+            data.unshift({
+                id: Date.now(),
+                form: formName,
+                date: new Date().toISOString(),
+                status: "Selesai"
+            });
+
+            saveHistory(data);
+
+            renderHistory();
+
+            alert(
+                "Pemeriksaan berhasil disimpan."
+            );
+        }
+
+        function deleteHistory(id) {
+            const data =
+                getHistory().filter(
+                    item => item.id !== id
+                );
+
+            saveHistory(data);
+
+            renderHistory();
+        }
+
+        function renderHistory() {
+            const data = getHistory();
+
+            const container =
+                document.getElementById(
+                    "historyList"
+                );
+
+            document.getElementById(
+                "historyCount"
+            ).textContent =
+                data.length + " Pemeriksaan";
+
+            if (data.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-history">
+                        Belum ada pemeriksaan
+                        yang disimpan.
+                    </div>
+                `;
+
+                return;
+            }
+
+            container.innerHTML =
+                data.map(item => `
+                    <div class="history-item">
+
+                        <strong>
+                            ${new Date(
+                                item.date
+                            ).toLocaleDateString(
+                                "id-ID",
+                                {
+                                    day: "2-digit",
+                                    month: "short",
+                                    year: "numeric"
+                                }
+                            )}
+                        </strong>
+
+                        <span>
+                            ${item.form}
+                        </span>
+
+                        <span class="status-ok">
+                            ${item.status}
+                        </span>
+
+                        <button
+                            class="delete-button"
+                            onclick="deleteHistory(
+                                ${item.id}
+                            )">
+
+                            ×
+
+                        </button>
+
+                    </div>
+                `).join("");
+        }
+
+        document
+            .querySelectorAll(".nav-item")
+            .forEach(button => {
+                button.addEventListener(
+                    "click",
+                    () => {
+                        navigateTo(
+                            button.dataset.page
+                        );
+                    }
+                );
+            });
+
+        document
+            .getElementById("hamburger")
+            .addEventListener(
+                "click",
+                () => {
+                    document
+                        .getElementById("sidebar")
+                        .classList
+                        .toggle("open");
+
+                    document
+                        .getElementById("overlay")
+                        .classList
+                        .toggle("active");
+
+                    document.body.style.overflow =
+                        document
+                            .getElementById("sidebar")
+                            .classList
+                            .contains("open")
+                        ? "hidden"
+                        : "";
+                }
+            );
+
+        document
+            .getElementById("overlay")
+            .addEventListener(
+                "click",
+                closeSidebar
+            );
+
+        document
+            .getElementById("clearHistory")
+            .addEventListener(
+                "click",
+                () => {
+                    const confirmation =
+                        confirm(
+                            "Hapus seluruh riwayat pemeriksaan?"
+                        );
+
+                    if (confirmation) {
+                        saveHistory([]);
+                        renderHistory();
+                    }
+                }
+            );
+
+        buildProposalCards();
+        buildUsulan1();
+        buildUsulan2();
+        buildUsulan3();
+        buildUsulan4();
+        buildUsulan5();
+        buildUsulan6();
+        renderHistory();
+
+        const initialPage =
+            window.location.hash
+                .replace("#", "");
+
+        if (
+            initialPage &&
+            document.getElementById(
+                "page-" + initialPage
+            )
+        ) {
+            navigateTo(initialPage);
+        }
+    </script>
+
+</body>
+</html>
